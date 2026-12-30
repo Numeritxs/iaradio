@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "scripts": { "logos": "node fetch_logos.mjs" }, "dependencies": { "sharp": "^0.34.0" } }

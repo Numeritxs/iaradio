@@ -2,52 +2,64 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10100f" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070C10" />
     <meta name="description" content="ia. Radio — tus emisoras favoritas, siempre contigo." />
     <title>ia. Radio — escucha a tu manera</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="assets/brand/ia-favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/brand/fonts.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#" aria-label="ia. Radio inicio"><img class="brand-mark" src="assets/brand/ia-mark-dark.svg" alt="ia."/><span class="brand-name">RADIO</span></a>
-        <div class="side-label">BIBLIOTECA</div>
-        <nav class="side-nav" aria-label="Navegación principal">
-          <button class="nav-item active" data-view="all"><span class="nav-icon">☷</span> Todas las radios</button>
-          <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span> Favoritas</button>
-        </nav>
-        <div class="sidebar-bottom">
-          <div class="brand-signature">una idea de <b>ivanamela</b></div>
-        </div>
-      </aside>
+    <svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5l10 7-10 7z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5.1-8.5-11.2A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 6.100-8.500 11.200-8.500 11.200Z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.500v-5.500h-5V20H4z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol></svg>
 
-      <main class="main-area">
-        <header class="topbar">
-          <div class="mobile-brand"><img class="brand-mark" src="assets/brand/ia-mark-dark.svg" alt="ia."/><span class="brand-name">RADIO</span></div>
-          <div class="search-wrap"><span class="search-symbol">⌕</span><input id="search" type="search" placeholder="Buscar una radio" autocomplete="off" /><kbd>⌘ K</kbd></div>
-          <div class="top-actions"><span class="live-pill"><i></i> EN DIRECTO</span></div>
-        </header>
+    <aside class="sidebar">
+      <a class="brand" href="#/" aria-label="ia. Radio inicio"><img class="brand-mark" src="assets/brand/ia-mark-dark.svg" alt="ia."/><span class="brand-name">RADIO</span></a>
+      <nav class="side-nav" aria-label="Navegación principal"><a href="#/" data-nav="home"><svg class="icon icon-home " aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span></a><a href="#/buscar" data-nav="search"><svg class="icon icon-search " aria-hidden="true"><use href="#i-search"/></svg><span>Buscar</span></a><a href="#/favoritas" data-nav="favorites"><svg class="icon icon-heart " aria-hidden="true"><use href="#i-heart"/></svg><span>Favoritas</span></a></nav>
+      <div class="side-label">CATEGORÍAS</div>
+      <nav class="side-categories" id="side-categories" aria-label="Categorías"></nav>
+      <div class="brand-signature">una idea de <a href="https://ivanamela.com" target="_blank" rel="noopener"><b>ivanamela</b></a></div>
+    </aside>
 
-        <div class="content-scroll">
-          <section class="library-heading"><div class="eyebrow">TU BIBLIOTECA DE EMISORAS</div><h1 id="page-title">Todas las radios</h1><p id="station-count">Cargando emisoras…</p></section>
-          <section class="station-list" id="station-list" aria-live="polite"></section>
-          <div class="empty-state" id="empty-state" hidden><span>◌</span><h3 id="empty-title">No se han encontrado radios</h3><p id="empty-copy">Prueba con otro nombre o guarda emisoras con el corazón.</p></div>
-        </div>
-      </main>
-    </div>
+    <main class="main-area">
+      <header class="topbar">
+        <a class="mobile-brand" href="#/" aria-label="ia. Radio inicio"><img class="brand-mark" src="assets/brand/ia-mark-dark.svg" alt="ia."/><span class="brand-name">RADIO</span></a>
+        <label class="search-wrap"><svg class="icon icon-search " aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscar una radio" aria-label="Buscar una radio" autocomplete="off" /></label>
+      </header>
+      <nav class="chips" id="chips" aria-label="Categorías"></nav>
+      <div class="content" id="view"><p class="note">Cargando emisoras…</p></div>
+      <footer>Lista de emisoras de <a href="https://github.com/LaQuay/TDTChannels" rel="noreferrer">TDTChannels</a>. Sin cuentas ni analítica: tus favoritas se guardan en este dispositivo. Cada emisora recibe tu conexión al reproducirla.<span class="footer-signature">una idea de <a href="https://ivanamela.com" target="_blank" rel="noopener">ivanamela</a></span></footer>
+    </main>
 
-    <div class="player" id="player">
-      <div class="player-station"><div class="playing-art" id="playing-art"><span>ia.</span></div><div class="playing-meta"><strong id="playing-name">Elige una emisora</strong><small id="playing-detail">Tu próxima compañía está a un toque</small></div><button class="heart-btn" id="playing-heart" aria-label="Añadir a favoritas">♡</button></div>
-      <div class="player-center"><div class="play-controls"><button id="prev-btn" aria-label="Emisora anterior">⏮</button><button class="main-play" id="play-btn" aria-label="Reproducir">▶</button><button id="next-btn" aria-label="Siguiente emisora">⏭</button></div><div class="player-status"><span id="player-message">Listo cuando tú quieras</span><div class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i><i></i></div></div></div>
-      <div class="player-extra"><span class="volume-icon">◖</span><input id="volume" aria-label="Volumen" type="range" min="0" max="1" step="0.01" value="0.75"/><button class="queue-button" aria-label="Cola">☷</button></div>
+    <div class="player">
+      <div class="player-station">
+        <button class="player-open" id="player-open" aria-label="Abrir reproductor">
+          <span class="art playing-art js-art"></span>
+          <span class="playing-meta"><strong class="js-name">Elige una emisora</strong><small class="js-detail">Tus radios, siempre a mano</small></span>
+        </button>
+        <button class="heart-btn js-heart" id="playing-heart" aria-label="Favorita"><svg class="icon icon-heart " aria-hidden="true"><use href="#i-heart"/></svg></button>
+      </div>
+      <div class="player-center">
+        <div class="play-controls"><button class="js-prev" id="prev-btn" aria-label="Emisora anterior"><svg class="icon icon-prev " aria-hidden="true"><use href="#i-prev"/></svg></button><button class="js-play main-play" id="play-btn" aria-label="Reproducir"><svg class="icon icon-play " aria-hidden="true"><use href="#i-play"/></svg></button><button class="js-next" id="next-btn" aria-label="Siguiente emisora"><svg class="icon icon-next " aria-hidden="true"><use href="#i-next"/></svg></button></div>
+        <div class="player-status"><span id="player-message">Listo cuando tú quieras</span><div class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="player-extra"><svg class="icon icon-volume " aria-hidden="true"><use href="#i-volume"/></svg><input id="volume" aria-label="Volumen" type="range" min="0" max="1" step="0.01" value="0.75"/></div>
       <audio id="audio" preload="none"></audio>
     </div>
-    <nav class="mobile-nav"><button class="active" data-view="all"><span>☷</span>Todas</button><button data-view="favorites"><span>♡</span>Favoritas</button></nav>
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
-    <script src="app.js?v=8"></script>
+
+    <nav class="mobile-nav" aria-label="Navegación principal"><a href="#/" data-nav="home"><svg class="icon icon-home " aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span></a><a href="#/buscar" data-nav="search"><svg class="icon icon-search " aria-hidden="true"><use href="#i-search"/></svg><span>Buscar</span></a><a href="#/favoritas" data-nav="favorites"><svg class="icon icon-heart " aria-hidden="true"><use href="#i-heart"/></svg><span>Favoritas</span></a></nav>
+
+    <dialog class="now-playing" id="now-playing" aria-label="Reproductor">
+      <button class="np-close" id="np-close" aria-label="Cerrar"><svg class="icon icon-down " aria-hidden="true"><use href="#i-down"/></svg></button>
+      <span class="art np-art js-art"></span>
+      <div class="np-meta">
+        <div><strong class="js-name"></strong><small class="js-detail" aria-live="polite"></small></div>
+        <button class="heart-btn js-heart" id="np-heart" aria-label="Favorita"><svg class="icon icon-heart " aria-hidden="true"><use href="#i-heart"/></svg></button>
+      </div>
+      <div class="play-controls"><button class="js-prev" id="np-prev-btn" aria-label="Emisora anterior"><svg class="icon icon-prev " aria-hidden="true"><use href="#i-prev"/></svg></button><button class="js-play main-play" id="np-play-btn" aria-label="Reproducir"><svg class="icon icon-play " aria-hidden="true"><use href="#i-play"/></svg></button><button class="js-next" id="np-next-btn" aria-label="Siguiente emisora"><svg class="icon icon-next " aria-hidden="true"><use href="#i-next"/></svg></button></div>
+    </dialog>
+
+    <script src="assets/vendor/hls.min.js"></script>
+    <script src="app.js?v=12"></script>
   </body>
 </html>
