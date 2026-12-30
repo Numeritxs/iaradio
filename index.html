@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10100f" />
+    <meta name="description" content="ia. Radio — tus emisoras favoritas, siempre contigo." />
+    <title>ia. Radio — escucha a tu manera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="assets/brand/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="ia. Radio inicio"><img class="brand-mark" src="assets/brand/ia-mark-dark.svg" alt="ia."/><span class="brand-name">RADIO</span></a>
+        <div class="side-label">BIBLIOTECA</div>
+        <nav class="side-nav" aria-label="Navegación principal">
+          <button class="nav-item active" data-view="all"><span class="nav-icon">☷</span> Todas las radios</button>
+          <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span> Favoritas</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="brand-signature">una idea de <b>ivanamela</b></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="mobile-brand"><img class="brand-mark" src="assets/brand/ia-mark-dark.svg" alt="ia."/><span class="brand-name">RADIO</span></div>
+          <div class="search-wrap"><span class="search-symbol">⌕</span><input id="search" type="search" placeholder="Buscar una radio" autocomplete="off" /><kbd>⌘ K</kbd></div>
+          <div class="top-actions"><span class="live-pill"><i></i> EN DIRECTO</span></div>
+        </header>
+
+        <div class="content-scroll">
+          <section class="library-heading"><div class="eyebrow">TU BIBLIOTECA DE EMISORAS</div><h1 id="page-title">Todas las radios</h1><p id="station-count">Cargando emisoras…</p></section>
+          <section class="station-list" id="station-list" aria-live="polite"></section>
+          <div class="empty-state" id="empty-state" hidden><span>◌</span><h3 id="empty-title">No se han encontrado radios</h3><p id="empty-copy">Prueba con otro nombre o guarda emisoras con el corazón.</p></div>
+        </div>
+      </main>
+    </div>
+
+    <div class="player" id="player">
+      <div class="player-station"><div class="playing-art" id="playing-art"><span>ia.</span></div><div class="playing-meta"><strong id="playing-name">Elige una emisora</strong><small id="playing-detail">Tu próxima compañía está a un toque</small></div><button class="heart-btn" id="playing-heart" aria-label="Añadir a favoritas">♡</button></div>
+      <div class="player-center"><div class="play-controls"><button id="prev-btn" aria-label="Emisora anterior">⏮</button><button class="main-play" id="play-btn" aria-label="Reproducir">▶</button><button id="next-btn" aria-label="Siguiente emisora">⏭</button></div><div class="player-status"><span id="player-message">Listo cuando tú quieras</span><div class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="player-extra"><span class="volume-icon">◖</span><input id="volume" aria-label="Volumen" type="range" min="0" max="1" step="0.01" value="0.75"/><button class="queue-button" aria-label="Cola">☷</button></div>
+      <audio id="audio" preload="none"></audio>
+    </div>
+    <nav class="mobile-nav"><button class="active" data-view="all"><span>☷</span>Todas</button><button data-view="favorites"><span>♡</span>Favoritas</button></nav>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+    <script src="app.js?v=8"></script>
+  </body>
+</html>
