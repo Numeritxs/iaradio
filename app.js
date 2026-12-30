@@ -156,9 +156,7 @@ function viewHtml() {
     return heading('Resultados', count(found.length)) +
       (section('', found, 'row') || empty('No se han encontrado radios', 'Prueba con otro nombre.'));
   }
-  const hour = new Date().getHours();
-  return heading(hour >= 6 && hour < 13 ? 'Buenos días' : hour >= 13 && hour < 21 ? 'Buenas tardes' : 'Buenas noches') +
-    section('Tus favoritas', favorites) +
+  return section('Tus favoritas', favorites) +
     section('Escuchadas hace poco', known(state.recent).slice(0, 8)) +
     section('Populares', inCategory('Populares')) +
     categoryTiles();

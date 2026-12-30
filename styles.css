@@ -170,3 +170,8 @@ audio{display:none}
 /* En móvil no hay barra lateral: la firma va en el pie */
 .footer-signature{display:none;margin-top:12px;text-align:center}
 @media(max-width:760px){.footer-signature{display:block}}
+/* Inicio sin saludo: aire sobre la primera sección */
+.content>.block:first-child{padding-top:14px}
+@media(max-width:760px){footer{text-align:center}}
+/* Móvil: "RADIO" bajo el isotipo, para distinguirla de ivanamela.com */
+@media(max-width:760px){.mobile-brand{flex-direction:column;gap:0;flex-shrink:0;min-width:44px}.mobile-brand .brand-name{display:block;font-size:9px;line-height:1;letter-spacing:1.6px;margin:0 -1.6px 0 0}}
