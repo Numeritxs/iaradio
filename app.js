@@ -37,7 +37,7 @@ const state = {
   queue: [],            // emisoras por las que se mueven anterior/siguiente
   status: 'idle',       // idle | connecting | playing | paused | error
   message: '',
-  track: null,          // canción en emisión (solo LOS40)
+  track: null,          // canción en emisión
   view: 'home',         // home | search | favorites | category
   category: '',
   categories: [],
@@ -56,11 +56,11 @@ let watchdog = null;
 let retryTimer = null;
 let stableTimer = null;
 let metadataTimer = null;
+let metadataSources = {};
 
 const esc = v => String(v || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const normalize = v => String(v).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const isHls = url => /\.m3u8(?:$|\?)/i.test(url);
-const isLos40 = station => !!station?.epg_id?.startsWith('Los40');
 const findStation = name => state.stations.find(s => s.name === name);
 
 function fromFeed(json, logos) {
@@ -128,7 +128,7 @@ const categoryHref = category => `#/categoria/${encodeURIComponent(category)}`;
 
 function categoryTiles() {
   return `<section class="block"><h2>Categorías</h2><div class="tiles">${state.categories.map(c =>
-    `<a class="tile" href="${esc(categoryHref(c))}"><strong>${esc(c)}</strong><small>${inCategory(c).length} emisoras</small></a>`).join('')}</div></section>`;
+    `<a class="tile" href="${esc(categoryHref(c))}"><strong>${esc(c)}</strong><small aria-label="${inCategory(c).length} emisoras">${inCategory(c).length}</small></a>`).join('')}</div></section>`;
 }
 
 function heading(title, subtitle = '') {
@@ -214,7 +214,7 @@ function setArtwork(station, cover) {
   if (key === artworkKey) return;
   artworkKey = key;
   for (const art of $$('.js-art')) {
-    art.innerHTML = station ? artHtml({ name: station.name, logo: cover || station.logo }) : '<span class="initials">ia.</span>';
+    art.innerHTML = station ? artHtml({ name: station.name, logo: cover || station.logo }) : '<img class="radio-mark" src="assets/brand/ia-radio.svg" alt="">';
     art.querySelector('img')?.removeAttribute('loading');
   }
 }
@@ -240,15 +240,15 @@ function updatePlayer() {
   const playing = status === 'playing';
   const busy = status === 'connecting';
   const saved = !!s && state.favorites.has(s.name);
-  const song = track ? [track.title, track.artist].filter(Boolean).join(' — ') : '';
+  const song = track ? [track.title, track.artist].filter(Boolean).join(' · ') : '';
 
-  const detail = busy || status === 'error' ? state.message : song || s?.category || 'Tus radios, siempre a mano';
+  const detail = busy || status === 'error' ? state.message : song || s?.category || '';
   $$('.js-name').forEach(e => { e.textContent = s?.name || 'Elige una emisora'; });
   // En móvil no se ve el estado central, así que los avisos van bajo el nombre.
   $$('.js-detail').forEach(e => { e.textContent = detail; });
   $('#player-message').textContent = busy || status === 'error' ? state.message
-    : playing ? 'Sonando en directo' : status === 'paused' ? state.message || 'En pausa' : 'Listo cuando tú quieras';
-  document.title = !s ? 'ia. Radio — escucha a tu manera' : `${track?.title || s.name} · ia. Radio`;
+    : playing ? 'Sonando en directo' : status === 'paused' ? state.message || 'En pausa' : '';
+  document.title = !s ? 'ia. Radio' : `${track?.title || s.name} · ia. Radio`;
   setArtwork(s, track?.cover);
 
   $$('.js-heart').forEach(heart => {
@@ -281,6 +281,8 @@ function clearTimers() {
 }
 
 function teardown() {
+  stopMetadata();
+  state.track = null;
   if (hls) { hls.destroy(); hls = null; }
   audio.removeAttribute('src');
   audio.load();
@@ -298,6 +300,8 @@ function connect(message = 'Conectando…') {
   const urls = candidates(state.current);
   const url = urls[urlIndex % urls.length];
   setStatus('connecting', message);
+  // Capturar los primeros eventos HLS. Para ICY esperar a que suene el audio.
+  if (isHls(url)) startMetadata(url);
   armWatchdog(token);
 
   if (isHls(url) && window.Hls?.isSupported()) {
@@ -332,7 +336,6 @@ function fail(token) {
   const total = candidates(state.current).length;
   if (++failures >= total + 2) {
     wantPlay = false;
-    clearInterval(metadataTimer);
     const httpOnly = location.protocol === 'https:' && state.current.urls.every(url => url.startsWith('http:'));
     return setStatus('error', httpOnly ? 'Solo emite en HTTP: no disponible en web segura' : 'Emisión no disponible ahora');
   }
@@ -345,7 +348,7 @@ function pause(message = '') {
   wantPlay = false;
   attempt++;
   clearTimers();
-  clearInterval(metadataTimer);
+  stopMetadata();
   audio.pause();
   hls?.stopLoad();
   setStatus('paused', message);
@@ -356,7 +359,6 @@ function resume() {
   if (!state.current) return;
   wantPlay = true;
   failures = 0;
-  startMetadata();
   connect();
 }
 
@@ -388,28 +390,264 @@ function step(delta) {
 
 /* ---------- Canción en emisión ---------- */
 
-async function refreshMetadata() {
-  const station = state.current;
-  const mount = LOS40_MOUNTS[station?.epg_id?.replace('.Radio', '')];
-  if (!mount) return;
-  try {
-    const response = await fetch(`https://np.tritondigital.com/public/nowplaying?mountName=${mount}&numberToFetch=1&eventType=track`, { cache: 'no-store' });
-    if (!response.ok) return;
-    const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
-    const properties = [...xml.querySelectorAll('property')];
-    const read = name => properties.find(p => p.getAttribute('name') === name)?.textContent.trim() || '';
-    if (state.current !== station || !read('cue_title')) return;
-    const artist = read('track_artist_name').split(',').map(a => a.trim()).filter(Boolean).join(', ');
-    state.track = { title: read('cue_title'), artist, cover: read('track_cover_url') };
-    updatePlayer();
-  } catch { /* sin datos de canción: se muestra la categoría */ }
+function tritonMount(station, url) {
+  const known = LOS40_MOUNTS[station.epg_id?.replace('.Radio', '')];
+  if (known) return known;
+  const source = new URL(url, location.href);
+  if (source.hostname !== 'playerservices.streamtheworld.com') return null;
+  return source.pathname.match(/^\/api\/livestream-redirect\/([\w-]+)(?:\.\w+)?$/)?.[1];
 }
 
-function startMetadata() {
-  clearInterval(metadataTimer);
-  if (!isLos40(state.current)) return;
-  refreshMetadata();
-  metadataTimer = setInterval(refreshMetadata, 20000);
+function songInfo(title, artist = '', cover = '') {
+  title = title.trim();
+  if (!title || /^(?:-|station offline|now playing info goes here|publicidad)$/i.test(title) ||
+      /^publicidad$/i.test(artist.trim()) || title.toLowerCase() === state.current.name.toLowerCase()) return null;
+  const split = title.indexOf(' - ');
+  if (!artist && split > 0) {
+    artist = title.slice(0, split).trim();
+    title = title.slice(split + 3).trim();
+  }
+  return { title, artist, cover };
+}
+
+function stationTrack(source, data) {
+  switch (source.type) {
+    case 'azura': {
+      const current = data.now_playing;
+      const song = current?.song;
+      if (!song || data.is_online === false) return null;
+      if (current.played_at && Date.now() / 1000 - current.played_at > Math.max(900, Number(current.duration || 0) + 90)) return null;
+      const prefix = new URL(source.url).origin + '/api/station/';
+      return songInfo(song.title || song.text || '', song.artist || '', song.art?.startsWith(prefix) ? song.art : '');
+    }
+    case 'centova': {
+      const item = data.data?.[0];
+      if (!item || item.offline) return null;
+      const song = item.track;
+      if (!song?.title) return songInfo(item.song || '');
+      const prefix = new URL(source.url).origin + '/static/';
+      const art = song.imageurl || '';
+      return songInfo(song.title, /^unknown$/i.test(song.artist) ? '' : song.artist || '',
+        art.startsWith(prefix) && !art.endsWith('nocover.png') ? art : '');
+    }
+    case 'radioCo': {
+      const track = data.current_track;
+      const art = track?.artwork_url || '';
+      return songInfo(track?.title || '', '', art.startsWith('https://is1-ssl.mzstatic.com/image/') ? art : '');
+    }
+    case 'icecast': {
+      const entry = [data.icestats?.source].flat().find(item => item?.listenurl?.endsWith(source.mount));
+      return songInfo(entry?.title || '', entry?.artist || '');
+    }
+    case 'sonic': return songInfo(data.nowplaying || '');
+    case 'shoutcast': return data.streamstatus === 0 ? null : songInfo(data.songtitle || '');
+    case 'zeno': return songInfo(data.streamTitle || '');
+    case 'kiss': {
+      const [, title, artist, file] = data.split(';', 4);
+      const cover = /^[\w-]+\.(?:jpe?g|png)$/i.test(file) ? 'https://caratulaskiss.azurewebsites.net/Covers/' + file : '';
+      return songInfo(title || '', artist?.trim() || '', cover);
+    }
+    default: return null;
+  }
+}
+
+// Conexiones de metadatos de la emisora activa. Nunca persisten al cambiar o pausar.
+function listenLive(source, signal, fallback) {
+  let connection;
+  const receive = event => {
+    if (signal.aborted) return;
+    try {
+      const track = stationTrack(source, source.type === 'kiss' ? event.data : JSON.parse(event.data));
+      state.track = track;
+      updatePlayer();
+      clearTimeout(metadataTimer);
+      metadataTimer = setTimeout(() => {
+        state.track = null;
+        updatePlayer();
+      }, 900000);
+    } catch { /* Ignorar mensajes de control o incompletos. */ }
+  };
+  const disconnect = () => {
+    if (!connection) return;
+    connection.onmessage = connection.onopen = connection.onclose = connection.onerror = null;
+    connection.close();
+    connection = null;
+  };
+  const retry = () => {
+    disconnect();
+    if (signal.aborted) return;
+    clearTimeout(metadataTimer);
+    state.track = null;
+    updatePlayer();
+    metadataTimer = setTimeout(connect, 20000);
+  };
+  function connect() {
+    try {
+      if (source.type === 'kiss') {
+        const id = Math.random().toString(36).slice(2, 10);
+        connection = new WebSocket(source.url + '?username=' + id);
+        connection.onopen = () => connection.send(id);
+        connection.onclose = retry;
+        connection.onerror = retry;
+      } else {
+        connection = new EventSource(source.url);
+        connection.onerror = () => {
+          disconnect();
+          clearTimeout(metadataTimer);
+          if (!signal.aborted) fallback();
+        };
+      }
+      connection.onmessage = receive;
+    } catch {
+      disconnect();
+      fallback();
+    }
+  }
+  signal.addEventListener('abort', disconnect, { once: true });
+  connect();
+}
+
+async function sourceTrack(source, signal) {
+  const response = await fetch(source.url, {
+    signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
+  });
+  if (!response.ok) return null;
+  return stationTrack(source, await response.json());
+}
+
+async function tritonTrack(mount, signal) {
+  const response = await fetch(`https://np.tritondigital.com/public/nowplaying?mountName=${mount}&numberToFetch=1&eventType=track`,
+    { cache: 'no-store', signal, referrerPolicy: 'no-referrer' });
+  if (!response.ok) return null;
+  const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+  const info = xml.querySelector('nowplaying-info');
+  if (!info) return null;
+  const time = Number(info.getAttribute('timestamp'));
+  if (time && Date.now() / 1000 - time > 900) return null;
+  const read = name => info.querySelector(`property[name="${name}"]`)?.textContent.trim() || '';
+  const artist = read('track_artist_name').split(',').map(a => a.trim()).filter(Boolean).join(', ');
+  const cover = read('track_cover_url');
+  return songInfo(read('cue_title'), artist, cover.startsWith('https://recursosweb.prisaradio.com/') ? cover : '');
+}
+
+// El elemento de audio no expone ICY. Leer solo hasta el primer bloque y cerrar la conexión.
+async function icyTrack(url, signal) {
+  const response = await fetch(url, {
+    headers: { 'Icy-MetaData': '1' }, cache: 'no-store', referrerPolicy: 'no-referrer', signal
+  });
+  const reader = response.body?.getReader();
+  if (!reader) return undefined;
+  try {
+    if (!response.ok) return undefined;
+    const interval = Number(response.headers.get('icy-metaint'));
+    if (!Number.isInteger(interval) || interval < 0 || interval > 65536) return undefined;
+    const bytes = new Uint8Array((interval || 65536) + 4081);
+    let used = 0;
+    while (used < bytes.length) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = value.subarray(0, bytes.length - used);
+      bytes.set(chunk, used);
+      used += chunk.length;
+      let start = interval;
+      // Algunas emisoras permiten CORS sin exponer la cabecera icy-metaint.
+      if (!start) {
+        const marker = new TextDecoder('latin1').decode(bytes.subarray(0, used)).indexOf("StreamTitle='");
+        if (marker < 1) continue;
+        start = marker - 1;
+      }
+      if (used <= start) continue;
+      const end = start + 1 + bytes[start] * 16;
+      if (used < end) continue;
+      const block = bytes.subarray(start + 1, end);
+      let text = new TextDecoder().decode(block);
+      if (text.includes('�')) text = new TextDecoder('windows-1252').decode(block);
+      return songInfo(text.match(/StreamTitle='(.*?)';/i)?.[1] || '');
+    }
+    return undefined;
+  } finally {
+    await reader.cancel();
+  }
+}
+
+function listenForId3(signal) {
+  const tracks = audio.textTracks;
+  if (!tracks) return;
+  const watched = new Set();
+  function watch(track) {
+    if (track.kind !== 'metadata' || watched.has(track)) return;
+    watched.add(track);
+    track.mode = 'hidden';
+    track.addEventListener('cuechange', () => {
+      const frames = Array.from(track.activeCues || [], cue => cue.value).filter(Boolean);
+      const read = key => frames.find(frame => frame.key === key)?.data;
+      const title = read('TIT2') || read('TT2');
+      const artist = read('TPE1') || read('TP1');
+      if (typeof title !== 'string') return;
+      state.track = songInfo(title, typeof artist === 'string' ? artist : '');
+      updatePlayer();
+    }, { signal });
+  }
+  Array.from(tracks).forEach(watch);
+  tracks.addEventListener('addtrack', event => watch(event.track), { signal });
+}
+
+let metadataController;
+function stopMetadata() {
+  clearTimeout(metadataTimer);
+  metadataController?.abort();
+  metadataController = null;
+}
+
+function startMetadata(url) {
+  metadataController = new AbortController();
+  const { signal } = metadataController;
+  const mount = tritonMount(state.current, url);
+  const hlsStream = isHls(url);
+  if (hlsStream) listenForId3(signal);
+  let source = metadataSources[state.current.name];
+  if (source?.nativeOnly) source = null;
+  if (hlsStream && !mount && !source) return;
+  let tryIcy = !hlsStream;
+  if (source?.type === 'kiss' || source?.type === 'zeno') {
+    return listenLive(source, signal, () => { source = null; poll(); });
+  }
+
+  async function poll() {
+    const request = new AbortController();
+    const abort = () => request.abort();
+    signal.addEventListener('abort', abort, { once: true });
+    const timer = setTimeout(abort, 10000);
+    let result;
+    try {
+      if (mount) result = await tritonTrack(mount, request.signal);
+      else if (source) result = await sourceTrack(source, request.signal);
+      // Si la API está vacía o caducada, no perder los títulos de la propia emisión.
+      if (!result && tryIcy && !request.signal.aborted) {
+        try {
+          const icy = await icyTrack(url, request.signal);
+          if (icy === undefined) tryIcy = false;
+          else result = icy;
+        } catch {
+          // No repetir una consulta ICY que el navegador bloquea por CORS.
+          if (!request.signal.aborted) tryIcy = false;
+        }
+      }
+    } catch {
+      result = null;
+      if (source && !request.signal.aborted) source = null;
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+    }
+    if (signal.aborted) return;
+    if (result || !hlsStream) {
+      state.track = result || null;
+      updatePlayer();
+    }
+    if (mount || source || tryIcy) metadataTimer = setTimeout(poll, 20000);
+  }
+  poll();
 }
 
 /* ---------- Eventos ---------- */
@@ -420,6 +658,10 @@ audio.onplaying = () => {
   clearTimeout(stableTimer);
   stableTimer = setTimeout(() => { failures = 0; }, STABLE_AFTER);
   setStatus('playing');
+  if (!metadataController) {
+    const urls = candidates(state.current);
+    startMetadata(urls[urlIndex % urls.length]);
+  }
 };
 audio.onwaiting = () => { if (wantPlay) armWatchdog(attempt); };
 audio.onerror = () => fail(attempt);
@@ -492,7 +734,11 @@ async function loadJson(url) {
 
 async function init() {
   try {
-    const [feed, logos] = await Promise.all([loadJson(RADIO_URL), loadJson('assets/data/logos.json').catch(() => ({}))]);
+    const [feed, logos, sources] = await Promise.all([
+      loadJson(RADIO_URL), loadJson('assets/data/logos.json').catch(() => ({})),
+      loadJson('assets/data/metadata.json').catch(() => ({}))
+    ]);
+    metadataSources = sources;
     state.stations = fromFeed(feed, logos);
   } catch {
     state.stations = fallbackStations;

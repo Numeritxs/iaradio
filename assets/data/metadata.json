@@ -1,0 +1,565 @@
+{
+  "+ Activa": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/mas-activa"
+  },
+  "06AM Ibiza Underground Radio": {
+    "type": "radioCo",
+    "url": "https://public.radio.co/stations/sd1bcd1376/status"
+  },
+  "Activa FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/activa_fm"
+  },
+  "Barcelona City FM": {
+    "type": "radioCo",
+    "url": "https://public.radio.co/stations/sd9da54aa0/status"
+  },
+  "Bikini FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/bikini_fm"
+  },
+  "COPE Alcoy": {
+    "nativeOnly": true,
+    "type": "shoutcast",
+    "url": "https://server8.emitironline.com:10876/stats?sid=1&json=1"
+  },
+  "COPE Jumilla": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://eu1.lhdserver.es:9055/status-json.xsl"
+  },
+  "Cadena 100 Benidorm": {
+    "type": "centova",
+    "url": "https://str1.mediatelekom.net/external/rpc.php?m=streaminfo.get&username=cadena100"
+  },
+  "Cadena 100 Campo de Gibraltar": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/fkq1xae5bzzuv"
+  },
+  "Cadena 100 Gipuzkoa": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/129gp05ccchvv"
+  },
+  "Canal 4 Ràdio": {
+    "type": "centova",
+    "url": "https://stream.recasound.es/external/rpc.php?m=streaminfo.get&username=canal4radio"
+  },
+  "Cantabria FM": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/jndgdm0esn9vv"
+  },
+  "Carrusel FM": {
+    "nativeOnly": true,
+    "type": "shoutcast",
+    "url": "https://server10.emitironline.com:8921/stats?sid=1&json=1"
+  },
+  "Comboi": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/comboi"
+  },
+  "Corazón FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/corazon_fm"
+  },
+  "Costa FM Alicante": {
+    "type": "azura",
+    "url": "https://stream.costafm.es/api/nowplaying/costafm"
+  },
+  "Dénia FM": {
+    "type": "azura",
+    "url": "https://stream.serviciospararadios.es/api/nowplaying/denia_fm"
+  },
+  "ECO Leganés": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:25191/status-json.xsl"
+  },
+  "Esencia FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/esencia_fm"
+  },
+  "Esencia Radio": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/apu4qxap0rquv"
+  },
+  "Espacio 4 FM": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/fz0bc82wn0hvv"
+  },
+  "Estación Andorra FM": {
+    "type": "centova",
+    "url": "https://topradio.one/external/rpc.php?m=streaminfo.get&username=andorra"
+  },
+  "Europa FM Gandia": {
+    "type": "centova",
+    "url": "https://one.cloudstreaming.eu/external/rpc.php?m=streaminfo.get&username=europa"
+  },
+  "Europa FM Santa Cruz": {
+    "type": "centova",
+    "url": "https://str1.mediatelekom.net/external/rpc.php?m=streaminfo.get&username=europafm2"
+  },
+  "Europa FM Tenerife Norte / La Palma": {
+    "type": "centova",
+    "url": "https://str1.mediatelekom.net/external/rpc.php?m=streaminfo.get&username=europafm1"
+  },
+  "FLOW Radio": {
+    "mount": "/flow",
+    "type": "icecast",
+    "url": "https://flow.urbanrevolution.es:8445/status-json.xsl"
+  },
+  "FM Bierzo": {
+    "type": "centova",
+    "url": "https://streaming12.elitecomunicacion.es/external/rpc.php?m=streaminfo.get&username=bierzofm"
+  },
+  "Fibwi Radio": {
+    "type": "centova",
+    "url": "https://sound.gigaradius.eu/external/rpc.php?m=streaminfo.get&username=fibwiradio"
+  },
+  "Formentera Radio": {
+    "mount": "/formenteraradioHD.mp3",
+    "type": "icecast",
+    "url": "https://relay.stream.enacast-cloud.com:30400/status-json.xsl"
+  },
+  "Gold FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/gold_fm"
+  },
+  "Gozadera FM": {
+    "type": "azura",
+    "url": "https://azura.abcorp.es/api/nowplaying/gozadera_en_directo"
+  },
+  "Hallo FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/hallo_fm"
+  },
+  "Hola Pop": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/hola-pop"
+  },
+  "Hot FM Benidorm": {
+    "type": "azura",
+    "url": "https://ukstream.radiohost.co.uk/api/nowplaying/hot_fm_dance"
+  },
+  "House Radio": {
+    "mount": "/houseaac",
+    "type": "icecast",
+    "url": "https://house.urbanrevolution.es:8446/status-json.xsl"
+  },
+  "IB3 Música": {
+    "mount": "/ib3musica.mp3",
+    "type": "icecast",
+    "url": "https://icecast.ib3radio.com/status-json.xsl"
+  },
+  "IB3 Ràdio": {
+    "mount": "/ib3radio.mp3",
+    "type": "icecast",
+    "url": "https://icecast.ib3radio.com/status-json.xsl"
+  },
+  "IB3 Ràdio 2": {
+    "mount": "/ib3radio_dos",
+    "type": "icecast",
+    "url": "https://icecast.ib3radio.com/status-json.xsl"
+  },
+  "IB3 Ràdio Menorca": {
+    "mount": "/ib3radio_menorca",
+    "type": "icecast",
+    "url": "https://icecast.ib3radio.com/status-json.xsl"
+  },
+  "IB3 Ràdio Pitiüses": {
+    "mount": "/ib3radio_pitiuses",
+    "type": "icecast",
+    "url": "https://icecast.ib3radio.com/status-json.xsl"
+  },
+  "Imagina Ràdio": {
+    "mount": "/imaginaradioHD.mp3",
+    "type": "icecast",
+    "url": "https://relay.stream.enacast-cloud.com:30286/status-json.xsl"
+  },
+  "Inforadio UCM": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/qefzsghgz5nvv"
+  },
+  "Jazz Radio BCN": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/tvt6bya8hg8uv"
+  },
+  "Kiss FM": {
+    "type": "kiss",
+    "url": "wss://caratulaskiss.azurewebsites.net/api/metadata"
+  },
+  "La Flamenca": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/la_flamenca"
+  },
+  "La Fresca FM": {
+    "type": "azura",
+    "url": "https://stream.produccionesdale.com/api/nowplaying/lafresca"
+  },
+  "La Indie": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/la_indie"
+  },
+  "La Jungla Radio Valencia": {
+    "type": "azura",
+    "url": "https://azurasttp.es/api/nowplaying/wepappnew"
+  },
+  "La Mega FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/la_mega"
+  },
+  "La Que Suena": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/la_que_suena"
+  },
+  "La Urban Radio": {
+    "mount": "/hispano",
+    "type": "icecast",
+    "url": "https://radio.urbanrevolution.es:8443/status-json.xsl"
+  },
+  "Litoral FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/litoral_fm"
+  },
+  "Litoral Oro": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/litoral_oro"
+  },
+  "Loca FM": {
+    "type": "sonic",
+    "url": "https://s3.we4stream.com:2020/json/stream/locafm"
+  },
+  "Loca FM Urban": {
+    "type": "sonic",
+    "url": "https://s1.we4stream.com:2020/json/stream/locaurban"
+  },
+  "Mataró Ràdio": {
+    "mount": "/mataroradioHD.mp3",
+    "type": "icecast",
+    "url": "https://relay.stream.enacast-cloud.com:30049/status-json.xsl"
+  },
+  "Motiva": {
+    "type": "azura",
+    "url": "https://stream.guadigo.es/api/nowplaying/motiva"
+  },
+  "MuyBuena": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/muybuena"
+  },
+  "Nostalgia FM": {
+    "type": "azura",
+    "url": "https://azura.abcorp.es/api/nowplaying/nostalgia"
+  },
+  "OcioNews Radio": {
+    "type": "azura",
+    "url": "https://np.ocionews.com/api/nowplaying/ocionews"
+  },
+  "Onda 4 Ronda": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:23161/status-json.xsl"
+  },
+  "Onda Aranjuez": {
+    "nativeOnly": true,
+    "type": "shoutcast",
+    "url": "https://server8.emitironline.com:18544/stats?sid=1&json=1"
+  },
+  "Onda Cero Castro Urdiales": {
+    "nativeOnly": true,
+    "type": "shoutcast",
+    "url": "https://server8.emitironline.com:10854/stats?sid=1&json=1"
+  },
+  "Onda Cero Gandia": {
+    "type": "centova",
+    "url": "https://one.cloudstreaming.eu/external/rpc.php?m=streaminfo.get&username=ondacero"
+  },
+  "Onda Fuenlabrada": {
+    "type": "centova",
+    "url": "https://radioserver12.profesionalhosting.com/external/rpc.php?m=streaminfo.get&username=pkg78581"
+  },
+  "Onda Latina": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:21131/status-json.xsl"
+  },
+  "Onda Merlín C Radio": {
+    "type": "azura",
+    "url": "https://radio.radiobot.org/api/nowplaying/omc"
+  },
+  "Onda Occidental": {
+    "nativeOnly": true,
+    "type": "shoutcast",
+    "url": "https://server9.emitironline.com:10944/stats?sid=1&json=1"
+  },
+  "Party FM": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/party_fm"
+  },
+  "RAB Ràdio": {
+    "type": "radioCo",
+    "url": "https://public.radio.co/stations/sf09831a0e/status"
+  },
+  "RCE Cultura i Esport": {
+    "type": "azura",
+    "url": "https://c688s1.kapitalproductions.net/api/nowplaying/rce"
+  },
+  "Radio 90FM": {
+    "type": "azura",
+    "url": "https://stream90.es/api/nowplaying/radio90fm"
+  },
+  "Radio Almaina": {
+    "type": "azura",
+    "url": "https://radiobot.radioslibres.info/api/nowplaying/radio_almaina"
+  },
+  "Radio Almenara": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:25211/status-json.xsl"
+  },
+  "Radio Arlanzón": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/lmdmr08sga7vv"
+  },
+  "Radio Carnaval Tenerife": {
+    "type": "centova",
+    "url": "https://streamtotal.net/external/rpc.php?m=streaminfo.get&username=carnaval"
+  },
+  "Radio Cigüeña": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:25171/status-json.xsl"
+  },
+  "Radio Enlace": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:25121/status-json.xsl"
+  },
+  "Radio Es Castell": {
+    "type": "centova",
+    "url": "https://stream.recasound.es/external/rpc.php?m=streaminfo.get&username=escastell"
+  },
+  "Radio España": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/ocinyyji4rntv"
+  },
+  "Radio Guiniguada": {
+    "type": "centova",
+    "url": "https://streamtotal.net/external/rpc.php?m=streaminfo.get&username=guiniguada"
+  },
+  "Radio Inter Madrid": {
+    "type": "centova",
+    "url": "https://radioserver12.profesionalhosting.com/external/rpc.php?m=streaminfo.get&username=pkg156993"
+  },
+  "Radio Intercontinental": {
+    "type": "centova",
+    "url": "https://cast5.servcast.net/external/rpc.php?m=streaminfo.get&username=inter"
+  },
+  "Radio Logroño": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/19buxw48djlvv"
+  },
+  "Radio Malibú": {
+    "type": "azura",
+    "url": "https://stream.costafm.es/api/nowplaying/malibu_radio_102.3"
+  },
+  "Radio Marca Tenerife": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:22131/status-json.xsl"
+  },
+  "Radio María": {
+    "type": "centova",
+    "url": "https://dreamsiteradiocp2.com/external/rpc.php?m=streaminfo.get&username=rmspain1"
+  },
+  "Radio Monóvar": {
+    "type": "centova",
+    "url": "https://radioserver12.profesionalhosting.com/external/rpc.php?m=streaminfo.get&username=pkg155112"
+  },
+  "Radio Morata": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:25141/status-json.xsl"
+  },
+  "Radio Murta": {
+    "type": "centova",
+    "url": "https://stream.recasound.es/external/rpc.php?m=streaminfo.get&username=radiomurta"
+  },
+  "Radio Osasuna": {
+    "type": "radioCo",
+    "url": "https://public.radio.co/stations/s2d5fcbba2/status"
+  },
+  "Radio Popular - Herri Irratia": {
+    "type": "azura",
+    "url": "https://stream.mediasector.es/api/nowplaying/radio_popular"
+  },
+  "Radio San Borondón": {
+    "type": "centova",
+    "url": "https://cast5.my-control-panel.com/external/rpc.php?m=streaminfo.get&username=carlosal"
+  },
+  "Radio Serranía": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/suyydyfgwf9uv"
+  },
+  "Radio Sirena COPE Benidorm": {
+    "type": "centova",
+    "url": "https://str1.mediatelekom.net/external/rpc.php?m=streaminfo.get&username=radiosirena"
+  },
+  "Radio Star Terrassa": {
+    "type": "centova",
+    "url": "https://streaming2.elitecomunicacion.es/external/rpc.php?m=streaminfo.get&username=radiostar"
+  },
+  "Radio Tentación": {
+    "type": "sonic",
+    "url": "https://streaming6.locucionar.com:2020/json/stream/radiotentacion"
+  },
+  "Radio Universidad de Navarra": {
+    "type": "radioCo",
+    "url": "https://public.radio.co/stations/sb23429e9f/status"
+  },
+  "Radio Vallekas": {
+    "type": "azura",
+    "url": "https://radio.radiobot.org/api/nowplaying/rvk"
+  },
+  "Remember Radio": {
+    "type": "centova",
+    "url": "https://sm1.streamingmovil.com:2199/external/rpc.php?m=streaminfo.get&username=webrr"
+  },
+  "Rinse FM Reino Unido": {
+    "type": "centova",
+    "url": "https://admin.stream.rinse.fm/external/rpc.php?m=streaminfo.get&username=rinse_uk"
+  },
+  "RockStar": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/rockstar"
+  },
+  "Ràdio Abrera": {
+    "mount": "/radioabrera128.mp3",
+    "type": "icecast",
+    "url": "https://relay.stream.enacast-cloud.com:40115/status-json.xsl"
+  },
+  "Ràdio Calp": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/radio-calp"
+  },
+  "Ràdio Desvern": {
+    "mount": "/radiodesvern128.mp3",
+    "type": "icecast",
+    "url": "https://relay.stream.enacast-cloud.com:40001/status-json.xsl"
+  },
+  "Ràdio Klara": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:21111/status-json.xsl"
+  },
+  "Ràdio Maricel": {
+    "type": "centova",
+    "url": "https://radioserver.radiomaricel.cat/external/rpc.php?m=streaminfo.get&username=radio_maricel"
+  },
+  "Ràdio Montblanc": {
+    "mount": "/radiomontblanc128.mp3",
+    "type": "icecast",
+    "url": "https://relay.stream.enacast-cloud.com:40045/status-json.xsl"
+  },
+  "Ràdio Montornès": {
+    "type": "centova",
+    "url": "https://cast4.my-control-panel.com/external/rpc.php?m=streaminfo.get&username=rmonto"
+  },
+  "Ràdio Sabadell": {
+    "type": "radioCo",
+    "url": "https://public.radio.co/stations/s39e9c768a/status"
+  },
+  "Ràdio Sitges": {
+    "type": "radioCo",
+    "url": "https://public.radio.co/stations/s8e5dffe5e/status"
+  },
+  "Santurtzi Irratia": {
+    "type": "centova",
+    "url": "https://one.cloudstreaming.eu/external/rpc.php?m=streaminfo.get&username=stzradio"
+  },
+  "Sol Latino": {
+    "type": "azura",
+    "url": "https://stream.emisorasmusicales.net/api/nowplaying/sol-latino"
+  },
+  "Sol Radio": {
+    "type": "azura",
+    "url": "https://azura.abcorp.es/api/nowplaying/sol_radio"
+  },
+  "Spectrum FM": {
+    "type": "centova",
+    "url": "https://eu8.fastcast4u.com/external/rpc.php?m=streaminfo.get&username=spectrumcds2"
+  },
+  "Surco Manzanares": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/v9k530trzwzuv"
+  },
+  "Surco Tomelloso": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/52vdh1y07qzuv"
+  },
+  "Tea FM": {
+    "mount": "/stream",
+    "nativeOnly": true,
+    "type": "icecast",
+    "url": "https://cervera.eldialdigital.com:21161/status-json.xsl"
+  },
+  "Una Cosa Ràdio": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/v27tywkbwp8uv"
+  },
+  "Ushuaia Radio": {
+    "type": "radioCo",
+    "url": "https://public.radio.co/stations/sc6f29e098/status"
+  },
+  "Vega Baja Radio": {
+    "type": "zeno",
+    "url": "https://api.zeno.fm/mounts/metadata/subscribe/3xnvzk9dztzuv"
+  },
+  "digitalHits FM": {
+    "mount": "/dhits",
+    "type": "icecast",
+    "url": "https://dhits.frilab.com:8443/status-json.xsl"
+  },
+  "esRadio Asturias": {
+    "nativeOnly": true,
+    "type": "shoutcast",
+    "url": "https://server9.emitironline.com:8822/stats?sid=1&json=1"
+  },
+  "esRadio Granada": {
+    "type": "azura",
+    "url": "https://azura.abcorp.es/api/nowplaying/esradio_granada"
+  },
+  "esRadio Málaga": {
+    "type": "azura",
+    "url": "https://azura.abcorp.es/api/nowplaying/esradio_malaga"
+  },
+  "esRadio Tudela": {
+    "type": "azura",
+    "url": "https://azura.abcorp.es/api/nowplaying/radio_tudela"
+  },
+  "Élite Dance": {
+    "type": "centova",
+    "url": "https://streaming2.elitecomunicacion.es/external/rpc.php?m=streaminfo.get&username=elitedance"
+  },
+  "Élite Love": {
+    "type": "centova",
+    "url": "https://streaming2.elitecomunicacion.es/external/rpc.php?m=streaminfo.get&username=elitelove"
+  },
+  "Élite Oldies": {
+    "type": "centova",
+    "url": "https://streaming2.elitecomunicacion.es/external/rpc.php?m=streaminfo.get&username=eliteoldies"
+  },
+  "Élite Urban": {
+    "type": "centova",
+    "url": "https://streaming2.elitecomunicacion.es/external/rpc.php?m=streaminfo.get&username=eliteurban"
+  }
+}

@@ -20,20 +20,47 @@ await mkdir(output, { recursive: true });
 
 const manifest = {};
 let failed = 0;
+const size = 512;
+function largeLogo(url) {
+  const source = new URL(url);
+  if (source.hostname === 'graph.facebook.com') {
+    source.searchParams.set('width', size);
+    source.searchParams.set('height', size);
+  } else if (source.hostname === 'pbs.twimg.com') {
+    source.pathname = source.pathname.replace(/_200x200(?=\.)/, '_400x400');
+  }
+  return source.href;
+}
+
 async function fetchLogo(url) {
   const file = `${createHash('sha1').update(url).digest('hex').slice(0, 16)}.webp`;
   const target = new URL(file, output);
-  try {
-    if (!(await access(target).then(() => true, () => false))) {
-      if (!/^https?:/.test(url)) throw new Error('esquema no admitido');
-      const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
-      if (!response.ok) throw new Error(response.status);
-      const data = Buffer.from(await response.arrayBuffer());
-      if (data.length > MAX_BYTES || !isRaster(data)) throw new Error('no es una imagen válida');
-      await writeFile(target, await sharp(data).resize(192, 192, { fit: 'contain', background: '#ffffff00' }).webp({ quality: 80 }).toBuffer());
+  const exists = await access(target).then(() => true, () => false);
+  const oldWidth = exists ? (await sharp(target.pathname).metadata()).width : 0;
+  if (oldWidth < size) {
+    for (const source of new Set([largeLogo(url), url])) {
+      try {
+        if (!/^https?:/.test(source)) continue;
+        const response = await fetch(source, { signal: AbortSignal.timeout(15000) });
+        if (!response.ok) continue;
+        const data = Buffer.from(await response.arrayBuffer());
+        if (data.length > MAX_BYTES || !isRaster(data)) continue;
+        const image = sharp(data);
+        const { width, height } = await image.metadata();
+        const edge = Math.min(size, Math.max(width, height));
+        if (edge <= oldWidth) continue;
+        const result = await image.resize(edge, edge, { fit: 'contain', background: '#ffffff00' })
+          .webp({ quality: 94, smartSubsample: true }).toBuffer();
+        await writeFile(target, result);
+        break;
+      } catch {
+        // Si falla la versión grande, conservar la copia local o probar la original.
+      }
     }
+  }
+  if (exists || await access(target).then(() => true, () => false)) {
     manifest[url] = `assets/logos/${file}`;
-  } catch {
+  } else {
     failed++;
   }
 }
